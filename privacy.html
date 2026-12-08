@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NestGuard privacy policy</title>
+<style>
+  body { font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; color: #1d1f24; }
+  h1 { font-size: 1.9rem; margin-bottom: 4px; }
+  h2 { font-size: 1.2rem; margin-top: 2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #e3e5ea; }
+  th { background: #f4f5f8; }
+  .muted { color: #5c6170; }
+</style>
+</head>
+<body>
+<h1>NestGuard privacy policy</h1>
+<p class="muted">Last updated: 8 December 2026</p>
+
+<p>NestGuard is a parental-control app for Android, made by <strong>sparkgrid.dev</strong>
+(contact: <a href="mailto:sparkgrid.dev@gmail.com">sparkgrid.dev@gmail.com</a>). This page explains what
+information NestGuard handles, why, and who else sees it. NestGuard is made for parents. A parent installs it on
+their child's phone and, optionally, on their own phone.</p>
+
+<p><strong>In short:</strong> NestGuard never sells information, shows no ads and has no advertising or analytics
+trackers. Most of what it does happens on the child's phone. Information only leaves that phone when a parent
+links it to their own phone.</p>
+
+<h2>1. On the child's phone (stays on the phone)</h2>
+<ul>
+  <li><strong>Website names</strong> the phone looks up, seen through Android's VPN feature (VpnService), so blocked
+    sites can be stopped. NestGuard sees names like <em>example.com</em>, not pages, searches, messages or passwords.
+    The VPN works only on the phone. Internet traffic is not sent through NestGuard's servers.</li>
+  <li><strong>Which app is open and minutes used per app</strong> (Usage Access), to enforce app blocks, limits and schedules.</li>
+  <li><strong>An activity list</strong> of what was blocked and of attempts to switch protection off.</li>
+  <li><strong>The parent PIN</strong>, stored only as a salted hash.</li>
+</ul>
+<p>Website lookups are answered by <strong>Cloudflare's public DNS</strong> (1.1.1.1, or 1.1.1.3 when
+"Family-safe DNS" is on) instead of the phone's internet provider. Cloudflare's own
+<a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a> applies to those lookups.</p>
+
+<h2>2. When a child's phone is linked to a parent's phone</h2>
+<p>Linking needs a parent account and a NestGuard Family subscription. NestGuard then stores the following in
+Google Firebase so the two phones can talk:</p>
+<table>
+  <tr><th>Information</th><th>Why</th></tr>
+  <tr><td>Parent's email address and password (the password is handled by Firebase Authentication and never seen by us)</td><td>To sign in</td></tr>
+  <tr><td>Which parents belong to a family, and their email addresses</td><td>So up to four parents can share one family and see who else is in it</td></tr>
+  <tr><td>The name the parent gives the child's phone, the phone model, protection status and when it was last online</td><td>To show the family screen</td></tr>
+  <tr><td>The rules the parent sets (blocked sites and apps, limits, schedules, the child's age)</td><td>To apply them on the child's phone</td></tr>
+  <tr><td>The list of apps installed on the child's phone (names only)</td><td>So the parent can choose apps to block</td></tr>
+  <tr><td>Blocked websites and apps, and tamper warnings</td><td>To show the parent's activity list and send alerts</td></tr>
+  <tr><td>"Can I have more time?" requests and the parent's answers</td><td>To ask and answer</td></tr>
+  <tr><td>Minutes per app per day, with each app's name (sent about every 15 minutes, and when a parent opens the Screen time page)</td><td>For the parent's screen time charts and widget, the total daily limit, and the weekly note</td></tr>
+  <tr><td>A "Lock now" time set by a parent, and the total daily screen time limit</td><td>To pause the child's apps when a parent asks</td></tr>
+  <tr><td>Titles of YouTube videos blocked by the AI video check</td><td>To show the parent's activity list</td></tr>
+  <tr><td>Names of newly installed apps waiting for a parent's OK, and the parent's answer (only when "Ask me before new apps can be used" is on)</td><td>So the parent can allow or keep blocking a new app</td></tr>
+  <tr><td>The child's phone's location, <strong>only when a parent taps "Where is this phone?"</strong>: latitude, longitude, accuracy and time. Only the latest answer is kept; each new answer replaces it. The child's phone shows a notice every time a parent checks.</td><td>So a parent can see where their child's phone is</td></tr>
+  <tr><td><strong>Places (only if a parent saves one):</strong> the name, centre and size of each saved place (for example "Home" or "School"). While at least one place is saved, the child's phone checks its own location about every 5 minutes <strong>on the phone</strong> and compares it with the places. Only "arrived at" and "left" alerts are sent, with the place name and time; the positions it checks are not sent or kept. With no places saved, nothing is checked.</td><td>So a parent knows when their child arrives at or leaves a place</td></tr>
+  <tr><td><strong>SOS (only when the child presses it):</strong> the time, and the phone's location (latitude, longitude, accuracy). It stays until a parent marks it seen.</td><td>So a parent can find their child in an emergency</td></tr>
+  <tr><td>The child's phone's battery level and whether it is charging, and a "low battery" alert at 15%</td><td>So a parent knows why a phone went quiet</td></tr>
+  <tr><td>Reward tasks the parent sets (a name and bonus minutes), when the child says one is done, and the parent's answer</td><td>For bonus screen time</td></tr>
+  <tr><td>Push-notification tokens for the parent's phone, and the language the parent's app uses (English or Arabic)</td><td>To send alerts and weekly notes in the parent's language</td></tr>
+  <tr><td>Subscription status from Google Play (plan, renewal date and a purchase token, not card details)</td><td>To know which features are paid for</td></tr>
+</table>
+
+<h2>3. AI features</h2>
+<ul>
+  <li><strong>Website check:</strong> when a linked child's phone looks up a website that is on no list, only the
+    <em>website name</em> is sent to NestGuard's server, which asks <strong>Anthropic's Claude</strong> what kind of
+    site it is. The answer (a category and an age rating) is kept for 90 days and shared by all NestGuard families,
+    so each site is checked once. It is not linked to the child or family who visited it.</li>
+  <li><strong>YouTube video check</strong> (only if a parent turns it on, with Android's Accessibility setting on the
+    child's phone): when a YouTube video is opened in the YouTube app or Chrome, NestGuard reads <em>only the video's
+    title and address</em> on screen. The title and video id are sent to NestGuard's server, which asks YouTube's public
+    oEmbed service for the video's title and channel name and asks Claude how suitable the video is. The answer is kept
+    for 90 days and shared by all NestGuard families, without saying who watched. NestGuard's Accessibility service
+    reads nothing in other apps and never reads typing, passwords or messages.</li>
+  <li><strong>Weekly note:</strong> once a week, and when a parent asks, NestGuard sends Claude a summary of that
+    week: total and per-app minutes with app names, blocked website, app and video names, warnings and time requests. The child's name
+    and the parent's email are not sent. The note is saved for the parent to read.</li>
+</ul>
+<p>Anthropic processes this information to provide the answer and, under its commercial terms, does not use it to
+train its models. See <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>.</p>
+
+<h3>Crash reports</h3>
+<p>If NestGuard crashes, it saves a technical report and sends it to Firebase the next time it starts: the app
+version, Android version, phone model and the lines of code involved. It contains no error messages, no user or
+family id, no names and no website or app names. Google Play may also show us anonymous crash statistics
+(Android vitals).</p>
+
+<h2>4. Who else handles information</h2>
+<ul>
+  <li><strong>Google Firebase</strong> (Authentication, Cloud Firestore, Cloud Functions, Cloud Messaging). The
+    database is in Google Cloud's <em>me-central2</em> region (Dammam, Saudi Arabia).</li>
+  <li><strong>Anthropic</strong> (Claude), for the AI features above.</li>
+  <li><strong>Google Play</strong>, which takes subscription payments. We never see card details.</li>
+  <li><strong>Cloudflare</strong>, for website lookups (DNS) as described in section 1.</li>
+  <li><strong>YouTube</strong> (Google), whose public oEmbed service gives NestGuard's server a video's title and
+    channel from its id. Only the video id is sent; YouTube's
+    <a href="https://policies.google.com/privacy">privacy policy</a> applies.</li>
+</ul>
+<p>We don't sell or rent information, and we don't share it with anyone else unless the law requires it.</p>
+
+<h2>5. How long information is kept</h2>
+<ul>
+  <li>On the child's phone: until the parent clears the activity list or uninstalls NestGuard.</li>
+  <li>In Firebase: until the parent clears it, removes the child's phone or deletes the account. Unused pairing codes
+    expire after 15 minutes.</li>
+  <li>Website and video labels from the AI: 90 days, with no link to any family.</li>
+  <li>Unused invitations for another parent expire after 48 hours.</li>
+  <li>The phone's location: only the latest answer to a parent's request, until the next request replaces it or the phone is removed.</li>
+  <li>SOS location: until a parent marks it seen, or the phone is removed. Place alerts ("arrived", "left") are kept in the activity list until the parent clears it.</li>
+  <li>Crash reports: up to 90 days.</li>
+</ul>
+
+<h2>6. Deleting your account and data</h2>
+<p>In the parent app, open <strong>Account → Delete my account</strong>. This deletes the parent account and
+everything stored for the family straight away, and stops the subscription from renewing. If you joined
+another parent's family, deleting your account only takes you out of it: the family, its phones and the other
+parents carry on, and a subscription you bought is stopped from renewing. You can also ask us
+by email; see <a href="delete-account.html">how to delete your account</a>. Removing a child's phone from the
+family deletes that phone's data. Uninstalling NestGuard from a phone deletes what was stored on that phone.</p>
+
+<h2>7. Children</h2>
+<p>NestGuard is used by parents to protect their children. The child does not create an account. Information
+about the child's phone is handled for the parent and only shown to the parent. NestGuard has no ads, no
+social features and no third-party analytics. If you think a child's information was handled without a parent's
+permission, contact us and we will delete it.</p>
+
+<h2>8. Security</h2>
+<p>Information is encrypted on its way to and from Firebase and Anthropic (TLS). Firebase security rules allow a
+child's phone to read only its own information, and only the family's parent to read the family's information.</p>
+
+<h2>9. Your rights</h2>
+<p>You can ask to see, correct or delete your information, or ask how it is handled, by emailing
+<a href="mailto:sparkgrid.dev@gmail.com">sparkgrid.dev@gmail.com</a>. We reply within 30 days. You can also
+complain to your data protection authority (in Saudi Arabia, SDAIA, under the Personal Data Protection Law).</p>
+
+<h2>10. Changes</h2>
+<p>If this policy changes, the new version will be posted here with a new date, and important changes will be
+shown in the app.</p>
+</body>
+</html>
