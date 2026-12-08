@@ -51,6 +51,7 @@ Google Firebase so the two phones can talk:</p>
   <tr><td>The rules the parent sets (blocked sites and apps, limits, schedules, the child's age)</td><td>To apply them on the child's phone</td></tr>
   <tr><td>The list of apps installed on the child's phone (names only)</td><td>So the parent can choose apps to block</td></tr>
   <tr><td>Blocked websites and apps, and tamper warnings</td><td>To show the parent's activity list and send alerts</td></tr>
+  <tr><td>Names of the websites the child's phone visits, blocked and allowed (for example <em>youtube.com</em>), and how many lookups each had that day (sent about every 15 minutes). Not pages, searches or anything typed. The child's NestGuard screen says that parents can see them.</td><td>So the parent can see which websites their child's phone visits, block one, and get an alert when a harmful site (adult, gambling, drugs and similar) is blocked</td></tr>
   <tr><td>"Can I have more time?" requests and the parent's answers</td><td>To ask and answer</td></tr>
   <tr><td>Minutes per app per day, with each app's name (sent about every 15 minutes, and when a parent opens the Screen time page)</td><td>For the parent's screen time charts and widget, the total daily limit, and the weekly note</td></tr>
   <tr><td>A "Lock now" time set by a parent, and the total daily screen time limit</td><td>To pause the child's apps when a parent asks</td></tr>
@@ -109,6 +110,7 @@ family id, no names and no website or app names. Google Play may also show us an
   <li>In Firebase: until the parent clears it, removes the child's phone or deletes the account. Unused pairing codes
     expire after 15 minutes.</li>
   <li>Website and video labels from the AI: 90 days, with no link to any family.</li>
+  <li>Lists of websites visited: 30 days, then deleted automatically.</li>
   <li>Unused invitations for another parent expire after 48 hours.</li>
   <li>The phone's location: only the latest answer to a parent's request, until the next request replaces it or the phone is removed.</li>
   <li>SOS location: until a parent marks it seen, or the phone is removed. Place alerts ("arrived", "left") are kept in the activity list until the parent clears it.</li>
